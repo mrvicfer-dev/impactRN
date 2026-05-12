@@ -1,0 +1,355 @@
+
+<h2 class="sr-only">Prospective : 5 ans de gouvernement RN en France — projection par dimension</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.page{max-width:860px;margin:0 auto;padding:2rem 1.5rem 4rem;font-family:var(--font-serif,'Georgia',serif)}
+.masthead{border-bottom:2px solid var(--color-text-primary);padding-bottom:1.25rem;margin-bottom:2rem}
+.masthead-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.5rem}
+.ch-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-tertiary);font-weight:400}
+.main-title{font-size:2.5rem;line-height:1.1;color:var(--color-text-primary);font-weight:500;margin-bottom:.5rem;font-family:var(--font-serif)}
+.subtitle{font-size:1rem;color:var(--color-text-secondary);line-height:1.5;font-style:italic}
+.alert-band{background:#1a3a6b;color:#fff;padding:.6rem 1rem;margin-bottom:2rem;display:flex;align-items:center;gap:.75rem;border-radius:2px}
+.alert-band p{font-size:.8rem;font-weight:400;letter-spacing:.02em}
+.alert-band strong{font-weight:500}
+.baseline-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--color-border-secondary);border:1px solid var(--color-border-secondary);margin-bottom:2.5rem;border-radius:4px;overflow:hidden}
+.bl-cell{background:var(--color-background-primary);padding:.9rem .8rem}
+.bl-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-tertiary);margin-bottom:.35rem}
+.bl-value{font-size:1.4rem;color:var(--color-text-primary);line-height:1;font-weight:500}
+.bl-sub{font-size:10px;color:var(--color-text-tertiary);margin-top:.2rem;font-style:italic}
+.section{margin-bottom:2.5rem;border-top:1px solid var(--color-border-tertiary);padding-top:1.5rem}
+.sec-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.2rem;gap:1rem}
+.sec-num{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--color-text-tertiary);margin-bottom:.25rem}
+.sec-title{font-size:1.2rem;color:var(--color-text-primary);font-weight:500;font-family:var(--font-serif)}
+.badge{flex-shrink:0;padding:.3rem .75rem;font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;border-radius:2px}
+.badge-red{background:#A32D2D;color:#fff}
+.badge-amber{background:#854F0B;color:#fff}
+.badge-blue{background:#185FA5;color:#fff}
+.badge-gray{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary)}
+.three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-bottom:1.25rem}
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-bottom:1.25rem}
+.proj-card{background:var(--color-background-secondary);border-left:3px solid #1a3a6b;padding:.9rem 1rem;border-radius:0 4px 4px 0}
+.proj-card.amber-left{border-left-color:#854F0B}
+.proj-card.green-left{border-left-color:#3B6D11}
+.proj-card.gray-left{border-left-color:var(--color-border-primary)}
+.proj-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-tertiary);margin-bottom:.4rem}
+.proj-val{font-size:1.4rem;color:var(--color-text-primary);line-height:1.1;font-weight:500}
+.proj-sub{font-size:12px;color:var(--color-text-secondary);margin-top:.25rem;font-style:italic}
+.mlist{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.mlist li{font-size:.875rem;color:var(--color-text-secondary);padding-left:1.25rem;position:relative;line-height:1.5}
+.mlist li::before{content:'→';position:absolute;left:0;color:#1a3a6b;font-size:.8rem;top:.05rem}
+.mlist li.good::before{color:#3B6D11}
+.mlist li.warn::before{color:#854F0B}
+.mlist li.bad::before{color:#A32D2D}
+.prec-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);padding:.75rem 1rem;border-radius:4px;font-size:.8rem;color:var(--color-text-secondary);font-style:italic;line-height:1.5}
+.prec-box strong{font-style:normal;font-weight:500;color:var(--color-text-primary)}
+hr.thin{border:none;border-top:1px solid var(--color-border-tertiary);margin:1.25rem 0}
+.financing-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem}
+.fin-block{padding:.75rem 1rem;border-radius:4px;border:0.5px solid var(--color-border-secondary)}
+.fin-block h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-tertiary);margin-bottom:.5rem;font-weight:400}
+.fin-row{display:flex;justify-content:space-between;font-size:.8rem;padding:.3rem 0;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+.fin-row:last-child{border-bottom:none}
+.fin-row .amount{font-weight:500;color:var(--color-text-primary)}
+.fin-row .amount.neg{color:#A32D2D}
+.fin-row .amount.pos{color:#3B6D11}
+.index-final{background:var(--color-background-secondary);border:1px solid var(--color-border-secondary);padding:1.5rem;border-radius:4px;display:flex;align-items:center;gap:2rem}
+.index-score{font-size:3.5rem;color:#1a3a6b;line-height:1;flex-shrink:0;font-weight:500}
+.index-text h3{font-size:1rem;color:var(--color-text-primary);margin-bottom:.4rem;font-weight:500;font-family:var(--font-serif)}
+.index-text p{font-size:.8rem;color:var(--color-text-secondary);line-height:1.5}
+.compare-bar{display:flex;align-items:center;gap:8px;margin-bottom:.5rem}
+.compare-bar .cb-label{font-size:12px;color:var(--color-text-secondary);width:140px;flex-shrink:0}
+.compare-bar .cb-track{flex:1;height:8px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden}
+.compare-bar .cb-fill{height:100%;border-radius:4px}
+.compare-bar .cb-val{font-size:12px;font-weight:500;color:var(--color-text-primary);width:60px;text-align:right;flex-shrink:0}
+.footnote{font-size:11px;color:var(--color-text-tertiary);font-style:italic;margin-top:2rem;border-top:1px solid var(--color-border-tertiary);padding-top:1rem;line-height:1.6}
+@media(max-width:560px){.two-col,.three-col,.baseline-grid,.financing-grid{grid-template-columns:1fr}.main-title{font-size:1.8rem}.index-final{flex-direction:column;gap:1rem}}
+</style>
+
+<div class="page">
+  <div class="masthead">
+    <div class="masthead-top">
+      <span class="ch-label">Victor Ferry Business & News — Analyse prospective</span>
+      <span class="ch-label">Modélisation 2027–2032</span>
+    </div>
+    <div class="main-title">5 ans de RN au pouvoir :<br>ce qui peut vraiment changer</div>
+    <p class="subtitle">Projection réaliste à partir du programme Bardella 2027, des contraintes constitutionnelles, et de la dynamique de résistance institutionnelle et sociale.</p>
+  </div>
+
+  <div class="alert-band">
+    <i class="ti ti-alert-triangle" style="font-size:18px;flex-shrink:0" aria-hidden="true"></i>
+    <p>Point de départ 2027 : déficit à <strong>5,1 % du PIB</strong> · Dette à <strong>115,6 % du PIB</strong> · Dépenses publiques à <strong>57 % du PIB</strong> — le RN hérite d'une situation dégradée sans marge de manœuvre</p>
+  </div>
+
+  <div class="baseline-grid">
+    <div class="bl-cell">
+      <div class="bl-label">Virage libéral réel</div>
+      <div class="bl-value">62 %</div>
+      <div class="bl-sub">des mesures du contre-budget 2026 (CEVIPOF)</div>
+    </div>
+    <div class="bl-cell">
+      <div class="bl-label">Coût programme estimé</div>
+      <div class="bl-value">~35 Md€</div>
+      <div class="bl-sub">déficit annuel supplémentaire net</div>
+    </div>
+    <div class="bl-cell">
+      <div class="bl-label">Gisement immigration</div>
+      <div class="bl-value">1,5–2 Md€</div>
+      <div class="bl-sub">récupérables sans révision constitutionnelle</div>
+    </div>
+    <div class="bl-cell">
+      <div class="bl-label">Fraude fiscale/sociale</div>
+      <div class="bl-value">80–100 Md€</div>
+      <div class="bl-sub">estimée — jamais récupérée en totalité</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">Dimension 01</div>
+        <div class="sec-title">Finances publiques — le trou de financement</div>
+      </div>
+      <div class="badge badge-amber">Risque élevé</div>
+    </div>
+
+    <div class="financing-grid">
+      <div class="fin-block">
+        <h4>Mesures — coût annuel</h4>
+        <div class="fin-row"><span>TVA énergie à 5,5 %</span><span class="amount neg">−12 Md€</span></div>
+        <div class="fin-row"><span>Retraite 60 ans (carrières longues)</span><span class="amount neg">−15 Md€</span></div>
+        <div class="fin-row"><span>Suppression CVAE</span><span class="amount neg">−8 Md€</span></div>
+        <div class="fin-row"><span>Suppression AME → AMU</span><span class="amount pos">+0,8 Md€</span></div>
+        <div class="fin-row" style="border-top:1px solid var(--color-border-secondary);margin-top:.25rem;padding-top:.5rem"><span style="font-weight:500;color:var(--color-text-primary)">Solde net</span><span class="amount neg" style="font-size:1rem">−34 Md€</span></div>
+      </div>
+      <div class="fin-block">
+        <h4>Financements revendiqués — réalisme</h4>
+        <div class="fin-row"><span>Fraude fiscale/sociale (récupérable)</span><span class="amount pos">+15–25 Md€</span></div>
+        <div class="fin-row"><span>Économies immigration (légal)</span><span class="amount pos">+1,5–2 Md€</span></div>
+        <div class="fin-row"><span>Renégociation contribution UE</span><span class="amount pos">+2–4 Md€</span></div>
+        <div class="fin-row"><span>Croissance induite (aléatoire)</span><span class="amount" style="color:var(--color-text-tertiary)">?</span></div>
+        <div class="fin-row" style="border-top:1px solid var(--color-border-secondary);margin-top:.25rem;padding-top:.5rem"><span style="font-weight:500;color:var(--color-text-primary)">Gap non financé</span><span class="amount neg" style="font-size:1rem">−8 à −15 Md€</span></div>
+      </div>
+    </div>
+
+    <ul class="mlist">
+      <li class="warn">Le RN promet un retour sous 3 % de déficit d'ici 2030 sans détailler les coupes budgétaires correspondantes — la trajectoire implicite est impossible sans réduction de la dépense sociale</li>
+      <li class="warn">La TVA à 5,5 % sur l'énergie est économiquement défendable (l'énergie est un input de production, pas un bien de luxe) mais mal financée dans le contexte actuel</li>
+      <li>Le programme reste néanmoins dans un ordre de grandeur gérable — sans commune mesure avec le gouffre LFI de +332 Md€/an</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">Dimension 02</div>
+        <div class="sec-title">Fiscalité — un virage libéral réel mais hétérogène</div>
+      </div>
+      <div class="badge badge-blue">Mixte</div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-tertiary);margin-bottom:.75rem">Mesures pro-marché</p>
+        <ul class="mlist">
+          <li class="good">Suppression CVAE et C3S — allègement réel des charges sur la production</li>
+          <li class="good">Défiscalisation heures supplémentaires maintenue</li>
+          <li class="good">Simplification normative — ordonnances dès l'arrivée au pouvoir</li>
+          <li class="good">Opposition au Green Deal européen — protection de l'industrie</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-tertiary);margin-bottom:.75rem">Mesures contradictoires</p>
+        <ul class="mlist">
+          <li class="warn">ISF élargi aux actifs financiers au-delà de 5 M€ — signal négatif pour les investisseurs</li>
+          <li class="warn">Taxe superprofits (Marine Le Pen) — position floue, tension interne avec Bardella</li>
+          <li class="warn">Protectionnisme commercial — droits de douane sur importations hors normes sociales</li>
+          <li class="bad">Retraite à 60 ans (carrières longues) + objectif déficit = équation impossible</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <p style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-tertiary);margin-bottom:.75rem">Positionnement économique du RN — évolution</p>
+      <div class="compare-bar"><div class="cb-label">2022 (Le Pen)</div><div class="cb-track"><div class="cb-fill" style="width:21%;background:#3B6D11"></div></div><div class="cb-val">21 % libéral</div></div>
+      <div class="compare-bar"><div class="cb-label">2024 (législatives)</div><div class="cb-track"><div class="cb-fill" style="width:42%;background:#854F0B"></div></div><div class="cb-val">42 % libéral</div></div>
+      <div class="compare-bar"><div class="cb-label">2026 (contre-budget)</div><div class="cb-track"><div class="cb-fill" style="width:62%;background:#1a3a6b"></div></div><div class="cb-val">62 % libéral</div></div>
+    </div>
+    <p style="font-size:.8rem;color:var(--color-text-tertiary);font-style:italic">Source : CEVIPOF Sciences Po — analyse des mesures économiques et sociales du RN 1986–2026</p>
+  </div>
+
+  <div class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">Dimension 03</div>
+        <div class="sec-title">Immigration — le mur constitutionnel</div>
+      </div>
+      <div class="badge badge-amber">Blocage probable</div>
+    </div>
+
+    <div class="three-col">
+      <div class="proj-card">
+        <div class="proj-label">Mesures du programme</div>
+        <div class="proj-val" style="font-size:1rem;font-weight:400;margin-top:.25rem">Fin droit du sol · Asile offshore · Priorité nationale · Expulsions systématiques · Fin regroupement familial</div>
+      </div>
+      <div class="proj-card amber-left">
+        <div class="proj-label">Obstacle constitutionnel</div>
+        <div class="proj-val" style="font-size:1rem;font-weight:400;margin-top:.25rem">Conseil constitutionnel bloquera priorité nationale et suppression droit du sol sans révision constitutionnelle</div>
+      </div>
+      <div class="proj-card gray-left">
+        <div class="proj-label">La limite structurelle</div>
+        <div class="proj-val" style="font-size:1rem;font-weight:400;margin-top:.25rem">Le RN définit "étranger" comme "sans papiers français" — les Français de papier de 2e–3e génération sont hors équation</div>
+      </div>
+    </div>
+
+    <hr class="thin">
+    <ul class="mlist">
+      <li class="bad">La suppression du droit du sol nécessite une révision constitutionnelle (article 89) — référendum ou majorité des 3/5 au Congrès — quasi-impossible sans majorité qualifiée</li>
+      <li class="bad">La priorité nationale inscrite dans la Constitution heurterait les engagements européens (libre circulation) et le droit international — contentieux UE quasi-certain</li>
+      <li class="warn">Les expulsions systématiques se heurtent à la même réalité qu'aujourd'hui : les pays d'origine refusent les laissez-passer consulaires — taux d'exécution des OQTF structurellement limité</li>
+      <li class="good">Ce qui est réalisable sans révision : durcissement de l'asile, fin de l'AME → AMU (~0,8 Md€ d'économie), fin du regroupement familial par voie réglementaire partielle</li>
+    </ul>
+
+    <div style="margin-top:1rem">
+      <div class="prec-box"><strong>Le non-dit du programme RN :</strong> même en appliquant toutes les mesures accessibles, le stock de "Français de papier" issu de l'immigration de masse des 40 dernières années reste intact et continue de croître par natalité différentielle. Le RN peut réduire les flux entrants — il ne peut pas inverser la transformation démographique déjà accomplie.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">Dimension 04</div>
+        <div class="sec-title">Résistance institutionnelle</div>
+      </div>
+      <div class="badge badge-red">Risque critique</div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-tertiary);margin-bottom:.75rem">Vecteurs de blocage</p>
+        <ul class="mlist">
+          <li class="bad">Conseil constitutionnel — censurera priorité nationale, droit du sol, mesures anti-asile trop radicales</li>
+          <li class="bad">Conseil d'État — recours en excès de pouvoir sur chaque décret sensible, délais de 12–18 mois</li>
+          <li class="bad">Haute fonction publique — culture ENA, réseaux partisans, expertise en inertie administrative</li>
+          <li class="warn">Médias — chaque mesure identitaire transformée en scandale national 24h/24, pression sur les marchés</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-tertiary);margin-bottom:.75rem">L'équation Orbán — pourquoi elle échoue en France</p>
+        <ul class="mlist">
+          <li>Orbán a mis 10 ans à contrôler la justice, les médias et la haute administration hongroise</li>
+          <li class="warn">La France a des institutions beaucoup plus indépendantes et une culture juridictionnelle de contrôle plus forte</li>
+          <li class="bad">Le RN n'a ni la doctrine, ni les cadres formés, ni le temps pour reproduire ce processus en 5 ans</li>
+          <li class="warn">Résultat probable : 2 ans de gouvernement paralysés par les recours, les grèves et la pression médiatique</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">Dimension 05</div>
+        <div class="sec-title">Agitation sociale — le scénario le plus sous-estimé</div>
+      </div>
+      <div class="badge badge-red">Risque critique</div>
+    </div>
+
+    <div class="three-col">
+      <div class="proj-card" style="border-left-color:#A32D2D">
+        <div class="proj-label">LFI + gauche radicale</div>
+        <div class="proj-val" style="font-size:.95rem;font-weight:400;margin-top:.25rem">Refus de la légitimité électorale · Appel implicite à l'insurrection · Grève générale dès les premières semaines</div>
+      </div>
+      <div class="proj-card" style="border-left-color:#A32D2D">
+        <div class="proj-label">Banlieues</div>
+        <div class="proj-val" style="font-size:.95rem;font-weight:400;margin-top:.25rem">Émeutes prévisibles sur toute mesure perçue comme ciblant les communautés · Pression sur forces de l'ordre</div>
+      </div>
+      <div class="proj-card amber-left">
+        <div class="proj-label">Syndicats fonction publique</div>
+        <div class="proj-val" style="font-size:.95rem;font-weight:400;margin-top:.25rem">Grèves dans l'Éducation, la Justice, les Préfectures — sabotage administratif passif et actif</div>
+      </div>
+    </div>
+
+    <div class="prec-box">
+      <strong>Précédent documenté :</strong> LFI a déjà installé le cadre rhétorique — qualifier le RN de "fasciste" rend toute victoire électorale illégitime par construction. Panot a évoqué à demi-mot l'usage de la violence pour "imposer aux Français un pouvoir qu'ils auraient rejeté dans les urnes". Ce cadrage précède l'élection — il sera activé le soir du 2e tour.
+    </div>
+
+    <hr class="thin">
+    <ul class="mlist">
+      <li class="bad">La première mesure identitaire symbolique (même mineure) déclenchera une mobilisation médiatico-judiciaire d'une ampleur inédite</li>
+      <li class="warn">Le gouvernement RN devra choisir entre céder (et décevoir sa base) ou tenir (et alimenter le cycle médiatique "fascisme")</li>
+      <li>Le coût économique de l'instabilité sociale sera non négligeable : fuite d'investissements, prime de risque sur la dette</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">Dimension 06</div>
+        <div class="sec-title">Trajectoire probable — ce qui sera réellement appliqué</div>
+      </div>
+      <div class="badge badge-gray">Synthèse</div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-tertiary);margin-bottom:.75rem">Ce qui passera</p>
+        <ul class="mlist">
+          <li class="good">TVA énergie à 5,5 % — mesure réglementaire rapide, populaire, défendable économiquement</li>
+          <li class="good">Suppression AME → aide médicale d'urgence (AMU) — économie modeste mais symboliquement forte</li>
+          <li class="good">Défiscalisation heures sup maintenue — aucune résistance attendue</li>
+          <li class="good">Durcissement partiel de l'asile par voie réglementaire (hors révision constitutionnelle)</li>
+          <li class="good">Suppression CVAE et simplification normative — soutien du patronat</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-tertiary);margin-bottom:.75rem">Ce qui sera bloqué</p>
+        <ul class="mlist">
+          <li class="bad">Suppression du droit du sol — révision constitutionnelle impossible sans majorité qualifiée</li>
+          <li class="bad">Priorité nationale généralisée — censure constitutionnelle quasi-certaine</li>
+          <li class="bad">Retour à 62 ans réel (pas 60 carrières longues) — résistance syndicale et coût politique</li>
+          <li class="warn">Régulation des superprofits — tension interne Bardella/Le Pen non résolue</li>
+          <li class="warn">Objectif déficit à 3 % — incompatible avec les baisses d'impôts promises</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="position:relative;width:100%;height:180px;margin-bottom:.5rem">
+      <canvas id="rnChart" role="img" aria-label="Projection dette publique France 2025-2032, scénario tendanciel et scénario RN">Tendanciel : 115 à 131 %. RN : 115 à 126 %.</canvas>
+    </div>
+    <div style="display:flex;gap:16px;font-size:11px;color:var(--color-text-secondary);margin-bottom:1.5rem">
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#1a6bb5"></span>Tendanciel (sans changement)</span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#1a3a6b;border:1px dashed #1a3a6b"></span>Scénario RN</span>
+    </div>
+  </div>
+
+  <div class="index-final">
+    <div class="index-score">5,2/10</div>
+    <div class="index-text">
+      <h3>Indice de liberté projeté — France 2032 sous RN</h3>
+      <p>Score composite sur 6 dimensions. Référence 2027 : 5,8/10. La dégradation est modérée (−0,6 pt) versus LFI (−1,6 pt). Le RN appliquera 30 à 40 % de son programme, bloqué sur les mesures les plus structurelles. La trajectoire reste dégradée mais sans rupture systémique.</p>
+    </div>
+  </div>
+
+  <p class="footnote">Sources : CEVIPOF Sciences Po (analyse programme économique RN 1986–2026, mars 2026), Institut Montaigne (chiffrage présidentielle 2022), Cour des comptes, Observatoire de l'immigration (coût net, fév. 2025), Sénat (rapport AME 2024), ÉlyséeScope 2027 (programme Bardella). Les projections sont des estimations par mécanismes causaux, non des modèles économétriques.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+new Chart(document.getElementById('rnChart'),{
+  type:'line',
+  data:{
+    labels:['2025','2026','2027','2028','2029','2030','2031','2032'],
+    datasets:[
+      {label:'Tendanciel',data:[115.6,118,121,124,126,128,130,131],borderColor:'#1a6bb5',backgroundColor:'rgba(26,107,181,0.06)',borderWidth:2,pointRadius:3,pointBackgroundColor:'#1a6bb5',fill:true,tension:0.3},
+      {label:'Scénario RN',data:[null,null,121,122,123,124,125,126],borderColor:'#1a3a6b',backgroundColor:'rgba(26,58,107,0.06)',borderWidth:2,borderDash:[5,4],pointRadius:3,pointBackgroundColor:'#1a3a6b',fill:true,tension:0.3}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+' : '+(ctx.raw!==null?ctx.raw.toFixed(1)+' %':'—')}}},
+    scales:{
+      x:{grid:{color:'rgba(128,128,128,0.08)'},ticks:{font:{size:11},color:'#888',maxRotation:0}},
+      y:{min:110,max:140,grid:{color:'rgba(128,128,128,0.08)'},ticks:{font:{size:11},color:'#888',callback:v=>v+' %'}}
+    }
+  }
+});
+</script>
